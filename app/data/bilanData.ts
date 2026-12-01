@@ -62,7 +62,7 @@ export const bilanData: BilanData = {
       company: "CGI",
       client: "Adeo",
       role: "Stage - Testeur de performances applicatives",
-      period: "Avril 2026 — Août 2026 (En cours)",
+      period: "Mars 2026 — Juillet 2026",
       location: "Lille, France",
       context: "Adeo est un leader mondial de la grande distribution de bricolage et de l'aménagement de la maison. Dans un écosystème e-commerce servant des millions d'utilisateurs par jour, la robustesse et la vitesse des serveurs sont critiques. J'ai intégré l'équipe Qualité et Performances de CGI pour accompagner Adeo dans la validation de ses APIs et applications sous contrainte de charge.",
       tasks: [

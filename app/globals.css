@@ -2,124 +2,287 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
-
 :root {
-  --brutal-black: #0a0a0a;
-  --brutal-white: #f5f3ef;
-  --brutal-accent: #dc2626;
-  --brutal-border: 3px;
+  --cinema-bg: #141414;
+  --cinema-surface: #181818;
+  --cinema-card: #1F1F1F;
+  --cinema-red: #E50914;
+  --cinema-red-hover: #F6121D;
+  --cinema-green: #46D369;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
 
 html {
-  font-family: 'Syne', system-ui, sans-serif;
-  overflow-x: hidden;
+  font-family: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cinema-bg);
+  color: #FFFFFF;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  color: var(--brutal-black);
-  background: var(--brutal-white);
+  background-color: var(--cinema-bg);
+  color: #FFFFFF;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-/* Brutalist */
-.glass-effect {
-  background: var(--brutal-white);
-  border: var(--brutal-border) solid var(--brutal-black);
-  box-shadow: 6px 6px 0 var(--brutal-black);
+button,
+a {
+  touch-action: manipulation;
 }
 
-.brutal-card {
-  background: var(--brutal-white);
-  border: var(--brutal-border) solid var(--brutal-black);
-  box-shadow: 6px 6px 0 var(--brutal-black);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+button {
+  user-select: none;
 }
 
-.brutal-card:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 4px 4px 0 var(--brutal-black);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.floating-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+/* Tactile press feedback (Emil Kowalski) */
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.floating-card:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 4px 4px 0 var(--brutal-black);
+.pressable:active {
+  transform: scale(0.97);
 }
 
-.brutal-btn {
-  background: var(--brutal-accent);
-  color: var(--brutal-white);
-  border: var(--brutal-border) solid var(--brutal-black);
-  box-shadow: 4px 4px 0 var(--brutal-black);
-  font-weight: 700;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+/* Horizontal Netflix row scroller */
+.cinema-row-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.brutal-btn:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--brutal-black);
+.cinema-row-scroll::-webkit-scrollbar {
+  display: none;
 }
 
-.brutal-btn-outline {
-  background: var(--brutal-white);
-  color: var(--brutal-black);
-  border: var(--brutal-border) solid var(--brutal-black);
-  box-shadow: 4px 4px 0 var(--brutal-black);
-  font-weight: 700;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.brutal-btn-outline:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--brutal-black);
-}
-
-.section-title {
-  font-family: 'Syne', sans-serif;
+/* Netflix Top 5 rank outline numerals */
+.cinema-rank-num {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.45);
+  color: #141414;
   font-weight: 800;
-  color: var(--brutal-black);
-  letter-spacing: -0.02em;
-  max-width: 100%;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  line-height: 0.8;
 }
 
-.accent-underline {
-  border-bottom: 4px solid var(--brutal-accent);
-  padding-bottom: 2px;
+/* Billboard cinematic choreography */
+@keyframes cinemaBgZoom {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 0.24;
+    transform: scale(1.02);
+  }
 }
 
-/* Scrollbar */
+@keyframes cinemaTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinemaVisualIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes cinemaProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cinema-bg-enter {
+  animation: cinemaBgZoom 700ms var(--ease-out) both;
+}
+
+.cinema-title-enter {
+  animation: cinemaTextIn 420ms var(--ease-out) both;
+}
+
+.cinema-meta-enter {
+  animation: cinemaTextIn 420ms var(--ease-out) 70ms both;
+}
+
+.cinema-desc-enter {
+  animation: cinemaTextIn 420ms var(--ease-out) 130ms both;
+}
+
+.cinema-cta-enter {
+  animation: cinemaTextIn 420ms var(--ease-out) 190ms both;
+}
+
+.cinema-visual-enter {
+  animation: cinemaVisualIn 460ms var(--ease-out) 60ms both;
+}
+
+.cinema-progress-bar {
+  transform-origin: left;
+  animation: cinemaProgressFill 7000ms linear forwards;
+}
+
+.cinema-progress-bar[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+.cinema-quick-play {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cinema-tile {
+    transition:
+      transform 260ms var(--ease-out),
+      border-color 180ms ease-out,
+      box-shadow 260ms var(--ease-out);
+  }
+  .cinema-tile:hover {
+    transform: scale(1.055) translateY(-6px);
+    z-index: 30;
+  }
+  .cinema-tile:hover .cinema-quick-play {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab & panel content entrance */
+@keyframes tabContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-content-enter {
+  animation: tabContentIn 260ms var(--ease-out) both;
+}
+
+/* Modal & Mobile Bottom Sheet transitions (interruptible, never from scale(0)) */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+}
+
+.modal-backdrop[data-state='open'] {
+  opacity: 1;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.modal-panel {
+  opacity: 1;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 340ms var(--ease-drawer);
+}
+
+.modal-panel[data-state='open'] {
+  transform: translate3d(0, 0, 0);
+  transition: transform 460ms var(--ease-drawer);
+}
+
+@media (min-width: 640px) {
+  .modal-panel {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+    transform-origin: center;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+
+  .modal-panel[data-state='open'] {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--cinema-red);
+  outline-offset: 2px;
+}
+
+/* Dark cinema scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #e5e5e5;
+  background: #141414;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--brutal-black);
-  border: 2px solid #e5e5e5;
+  background: #333333;
+  border-radius: 9999px;
 }
 
-/* Reduced motion */
+::-webkit-scrollbar-thumb:hover {
+  background: #555555;
+}
+
+/* Accessibility: reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .brutal-card:hover,
-  .floating-card:hover,
-  .brutal-btn:hover,
-  .brutal-btn-outline:hover {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .cinema-bg-enter,
+  .cinema-title-enter,
+  .cinema-meta-enter,
+  .cinema-desc-enter,
+  .cinema-cta-enter,
+  .cinema-visual-enter,
+  .cinema-progress-bar,
+  .tab-content-enter {
+    animation: none;
+  }
+
+  .modal-panel,
+  .modal-panel[data-state='open'] {
+    transform: none;
+  }
+
+  .pressable:active,
+  .cinema-tile:hover {
     transform: none;
   }
 }

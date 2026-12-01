@@ -101,7 +101,7 @@ Les animations personnalisées sont dans `globals.css` et Tailwind config.
 
 - **Email** : thomas.guislin@gmail.com
 - **LinkedIn** : [Thomas Guislin](https://linkedin.com/in/thomas-guislin)
-- **GitHub** : [thomas-guislin](https://github.com/thomas-guislin)
+- **GitHub** : [thomas-guislin](https://github.com/thomasgsln)
 
 ---
 

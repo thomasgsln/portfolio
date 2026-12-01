@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Header from '../components/Header'
 import { bilanData } from '../data/bilanData'
 
 type TabType = 'positionnement' | 'experiences' | 'hardskills' | 'softskills' | 'reflexion'
@@ -9,349 +8,328 @@ type TabType = 'positionnement' | 'experiences' | 'hardskills' | 'softskills' | 
 export default function BilanBut3() {
   const [activeTab, setActiveTab] = useState<TabType>('positionnement')
 
-  const tabs: { id: TabType; label: string; icon: string }[] = [
-    { id: 'positionnement', label: 'Positionnement', icon: '🎯' },
-    { id: 'experiences', label: 'Expériences Pro', icon: '💼' },
-    { id: 'hardskills', label: 'Hard Skills', icon: '⚡' },
-    { id: 'softskills', label: 'Soft Skills', icon: '🧠' },
-    { id: 'reflexion', label: 'Analyse Réflexive', icon: '🧘' },
+  const tabs: { id: TabType; label: string }[] = [
+    { id: 'positionnement', label: 'Positionnement' },
+    { id: 'experiences', label: 'Expériences' },
+    { id: 'hardskills', label: 'Hard skills' },
+    { id: 'softskills', label: 'Soft skills' },
+    { id: 'reflexion', label: 'Analyse réflexive' },
   ]
 
   return (
-    <main className="min-h-screen relative bg-brutal-white overflow-x-hidden min-w-0 pb-20">
-      <Header />
-
-      {/* Hero Header Section */}
-      <section className="pt-32 pb-10 bg-brutal-white border-b-4 border-brutal-black">
-        <div className="container mx-auto px-4 sm:px-6 text-center">
-          <div className="max-w-4xl mx-auto">
-            <span className="px-3.5 py-1.5 bg-brutal-accent text-brutal-white border-2 border-brutal-black text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[2px_2px_0_0_#0a0a0a] inline-block mb-4">
-              Semestre 6 — BUT Informatique
+    <div className="min-h-screen bg-[#141414] text-white overflow-x-clip pb-20 selection:bg-[#E50914] selection:text-white">
+      {/* Header Cinéma cohérent avec l'accueil */}
+      <header className="sticky top-0 z-40 bg-[#141414]/95 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-6 min-w-0">
+            <a href="/" className="text-[1.25rem] font-extrabold tracking-[-0.04em] text-[#E50914] shrink-0">
+              GUISLIN<span className="text-white font-semibold">.DEV</span>
+            </a>
+            <span className="hidden sm:inline-block text-xs font-semibold uppercase tracking-widest text-neutral-400">
+              Bilan BUT3 · Semestre 6
             </span>
-            <h1 className="text-2xl sm:text-4xl md:text-6xl font-extrabold text-brutal-black mb-4 font-brutal tracking-tight break-words">
-              Bilan d'Évaluation de Communication
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-neutral-600 font-medium max-w-2xl mx-auto">
-              Rapport d'analyse réflexive, d'expériences en entreprise et de bilan de compétences comportementales.
-            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Main Tabbed Content Area */}
-      <div className="container mx-auto px-4 sm:px-6 mt-8 sm:mt-12 max-w-7xl w-full min-w-0 overflow-hidden">
-        <div className="grid lg:grid-cols-4 gap-6 sm:gap-8 items-start w-full min-w-0">
-          
-          {/* Left Navigation Menu (Desktop: Sticky Sidebar, Mobile: Horizontal Swipe) */}
-          <div className="lg:col-span-1 lg:sticky lg:top-28 z-20 bg-brutal-white py-2 lg:py-0 min-w-0 w-full">
-            <p className="text-xs font-bold text-neutral-500 uppercase tracking-widest px-2 mb-2 hidden lg:block">
-              Sommaire
-            </p>
-            
-            {/* Tab Container - Grid on Mobile/Tablet, Vertical Flex on Desktop */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-col gap-2.5 w-full">
-              {tabs.map((tab, idx) => {
-                const isActive = activeTab === tab.id
-                // Le 5ème élément s'étend sur 2 colonnes sur mobile (car impair) et reprend 1 colonne sur tablette (sm)
-                const isLast = idx === tabs.length - 1
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`px-3 py-3.5 font-bold border-4 border-brutal-black transition-all flex items-center justify-center lg:justify-start gap-2.5 text-center lg:text-left ${
-                      isActive
-                        ? 'bg-brutal-accent text-brutal-white shadow-[4px_4px_0_0_#0a0a0a] -translate-x-0.5 -translate-y-0.5'
-                        : 'bg-brutal-white text-brutal-black hover:bg-neutral-100'
-                    } ${isLast ? 'col-span-2 sm:col-span-1' : ''}`}
-                  >
-                    <span className="text-lg sm:text-xl shrink-0">{tab.icon}</span>
-                    <span className="text-xs sm:text-sm lg:text-base leading-tight">{tab.label}</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            
+          <div className="flex items-center gap-3">
             <a
               href="/"
-              className="hidden lg:flex w-full mt-6 brutal-btn-outline px-4 py-3 text-center font-bold text-sm items-center justify-center gap-2"
+              className="pressable inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold text-white"
             >
-              ← Retour à l'accueil
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5m0 0l5-5m-5 5l5 5" />
+              </svg>
+              Retour à l&apos;accueil
+            </a>
+            <a
+              href="https://drive.google.com/file/d/1eC4z0wYTpokmMaDuLat4FhZTw1f6QXjq/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex pressable px-3.5 py-1.5 rounded bg-[#E50914] hover:bg-[#f6121d] text-xs font-semibold text-white"
+            >
+              CV
             </a>
           </div>
+        </div>
+      </header>
 
-          {/* Right Detailed Panel */}
-          <div className="lg:col-span-3 min-w-0 w-full">
-
-            {/* Mobile-only back button */}
-            <div className="lg:hidden mb-6">
-              <a
-                href="/"
-                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-brutal-black font-bold text-sm bg-brutal-white hover:bg-neutral-100 shadow-[2px_2px_0_0_#0a0a0a]"
-              >
-                ← Retour à l'accueil
-              </a>
+      <main>
+        {/* En-tête */}
+        <section className="relative pt-12 pb-10 sm:pt-16 sm:pb-12 border-b border-white/10 bg-gradient-to-b from-[#E50914]/10 via-[#141414] to-[#141414]">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-12">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-xs font-bold tracking-widest uppercase text-[#E50914]">
+                Dossier académique · IUT de Lille
+              </p>
+              <h1 className="text-[clamp(2rem,4.5vw,3.5rem)] font-bold tracking-[-0.035em] leading-[1.05] text-white">
+                Bilan d&apos;évaluation <span className="text-[#E50914]">BUT Informatique</span>
+              </h1>
+              <p className="text-base text-neutral-300 max-w-[62ch] leading-relaxed">
+                Rapport d&apos;analyse réflexive, d&apos;expériences en entreprise et de bilan de compétences réalisé au Semestre 6.
+              </p>
             </div>
+          </div>
+        </section>
 
-            <div className="brutal-card bg-brutal-white p-5 sm:p-8 lg:p-10 border-4 border-brutal-black shadow-[8px_8px_0_0_#0a0a0a] min-h-[450px]">
-              
-              {/* === TAB 1: POSITIONNEMENT PROFESSIONNEL === */}
-              {activeTab === 'positionnement' && (
-                <div className="space-y-6 sm:space-y-8 animate-fadeIn">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brutal-black border-b-4 border-brutal-accent pb-2 inline-block">
-                      {bilanData.introduction.title}
-                    </h2>
-                    <h3 className="text-lg sm:text-xl font-bold text-brutal-accent mt-4">
-                      {bilanData.introduction.subTitle}
-                    </h3>
-                  </div>
+        {/* Contenu à onglets */}
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-12 pt-10 sm:pt-12">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Navigation latérale (desktop) / onglets (mobile) */}
+            <aside className="lg:col-span-3 lg:sticky lg:top-24">
+              <div
+                role="tablist"
+                aria-label="Sections du bilan BUT3"
+                className="flex flex-wrap lg:flex-col gap-1.5 p-1.5 lg:p-2 rounded-xl bg-[#181818] border border-white/10"
+              >
+                {tabs.map((tab) => {
+                  const isActive = activeTab === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`pressable text-left px-3.5 py-2 lg:px-4 lg:py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[#E50914] text-white font-semibold'
+                          : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </aside>
 
-                  <div className="space-y-6 text-base sm:text-lg leading-relaxed text-neutral-600">
-                    <div className="border-l-4 border-l-brutal-accent pl-4 py-1">
-                      <p className="font-medium text-brutal-black italic">
-                        "{bilanData.introduction.bio}"
+            {/* Panneau détaillé */}
+            <div className="lg:col-span-9 min-w-0">
+              <div
+                key={activeTab}
+                className="tab-content-enter bg-[#181818] border border-white/10 rounded-xl p-6 sm:p-10"
+              >
+                {/* TAB 1: POSITIONNEMENT */}
+                {activeTab === 'positionnement' && (
+                  <div className="space-y-8">
+                    <div className="pb-6 border-b border-white/10">
+                      <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                        {bilanData.introduction.title}
+                      </h2>
+                      <p className="text-base font-medium text-[#46D369]">
+                        {bilanData.introduction.subTitle}
                       </p>
                     </div>
 
-                    <div className="p-5 sm:p-6 bg-neutral-50 border-2 border-brutal-black">
-                      <h4 className="font-extrabold text-brutal-black text-lg sm:text-xl mb-3 flex items-center gap-2">
-                        📈 Évolution de Posture (Semestre 4 ➔ Semestre 6)
-                      </h4>
-                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    <blockquote className="pl-5 border-l-2 border-[#E50914] text-base text-neutral-100 leading-relaxed max-w-[68ch]">
+                      {bilanData.introduction.bio}
+                    </blockquote>
+
+                    <div className="pt-6 border-t border-white/10 space-y-2">
+                      <h3 className="text-base font-semibold text-white">
+                        Évolution de posture (Semestre 4 vers Semestre 6)
+                      </h3>
+                      <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
                         {bilanData.introduction.s4vsS6}
                       </p>
                     </div>
 
-                    <div className="p-5 sm:p-6 bg-neutral-50 border-2 border-brutal-black border-dashed">
-                      <h4 className="font-extrabold text-brutal-black text-lg sm:text-xl mb-3 flex items-center gap-2">
-                        🚀 Mon projet professionnel à court et moyen terme
-                      </h4>
-                      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+                    <div className="pt-6 border-t border-white/10 space-y-2">
+                      <h3 className="text-base font-semibold text-white">
+                        Projet professionnel à court et moyen terme
+                      </h3>
+                      <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
                         {bilanData.introduction.shortTermProject}
                       </p>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* === TAB 2: EXPÉRIENCES PROFESSIONNELLES === */}
-              {activeTab === 'experiences' && (
-                <div className="space-y-8 sm:space-y-10 animate-fadeIn">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brutal-black border-b-4 border-brutal-accent pb-2 inline-block">
-                      Missions & Rôles en Entreprise
-                    </h2>
-                    <p className="text-sm sm:text-base text-neutral-500 mt-2">
-                      Analyse détaillée de mes missions en contexte professionnel et de ma posture en situation réelle.
-                    </p>
-                  </div>
+                {/* TAB 2: EXPÉRIENCES */}
+                {activeTab === 'experiences' && (
+                  <div className="space-y-10">
+                    <div className="pb-6 border-b border-white/10">
+                      <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                        Missions et rôles en entreprise
+                      </h2>
+                      <p className="text-[0.95rem] text-neutral-300 max-w-[68ch]">
+                        Analyse détaillée des missions réalisées en contexte professionnel et de la posture adoptée en situation réelle.
+                      </p>
+                    </div>
 
-                  <div className="space-y-6 sm:space-y-8">
-                    {bilanData.experiences.map((exp, idx) => (
-                      <div key={idx} className="p-5 sm:p-8 bg-neutral-50 border-4 border-brutal-black shadow-[6px_6px_0_0_#0a0a0a]">
-                        
-                        {/* Title Section (Responsively stacks on mobile, goes row on md) */}
-                        <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 border-b-2 border-brutal-black pb-4 mb-6">
-                          <div>
-                            <h3 className="text-xl sm:text-2xl font-extrabold text-brutal-black">
-                              {exp.company}
-                              {exp.client && <span className="text-base sm:text-lg font-medium text-neutral-500 font-sans"> (pour {exp.client})</span>}
-                            </h3>
-                            <p className="text-base sm:text-lg font-bold text-brutal-accent mt-1">{exp.role}</p>
+                    <div className="divide-y divide-white/10">
+                      {bilanData.experiences.map((exp, idx) => (
+                        <article key={idx} className="py-8 first:pt-0 last:pb-0 space-y-6">
+                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                            <div>
+                              <h3 className="text-lg font-bold text-white">
+                                {exp.company}
+                                {exp.client ? ` (pour ${exp.client})` : ''}
+                              </h3>
+                              <p className="text-sm font-medium text-[#E50914] mt-0.5">
+                                {exp.role}
+                              </p>
+                            </div>
+                            <div className="text-sm text-neutral-400 tabular-nums sm:text-right shrink-0">
+                              <p className="font-semibold text-[#46D369]">{exp.period}</p>
+                              <p>{exp.location}</p>
+                            </div>
                           </div>
-                          <div className="text-left md:text-right shrink-0">
-                            <span className="px-3 py-1 bg-brutal-black text-brutal-white font-bold text-xs sm:text-sm border-2 border-brutal-black inline-block">
-                              {exp.period}
-                            </span>
-                            <p className="text-xs text-neutral-500 font-bold mt-1">📍 {exp.location}</p>
-                          </div>
-                        </div>
 
-                        <div className="space-y-6 text-sm sm:text-base text-neutral-600 leading-relaxed">
-                          <div>
-                            <h4 className="font-extrabold text-brutal-black mb-2 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider">
-                              🔍 Contexte de l'organisation
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold text-white">
+                              Contexte de l&apos;organisation
                             </h4>
-                            <p>{exp.context}</p>
+                            <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
+                              {exp.context}
+                            </p>
                           </div>
 
-                          <div>
-                            <h4 className="font-extrabold text-brutal-black mb-2 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider">
-                              🛠️ Missions confiées
+                          <div className="space-y-2.5">
+                            <h4 className="text-sm font-semibold text-white">
+                              Missions confiées
                             </h4>
-                            <ul className="space-y-2">
+                            <ul className="space-y-2 text-[0.95rem] text-neutral-300 max-w-[68ch]">
                               {exp.tasks.map((task, tIdx) => (
-                                <li key={tIdx} className="flex items-start gap-2.5">
-                                  <span className="w-2 h-2 bg-brutal-accent shrink-0 mt-2" />
+                                <li key={tIdx} className="flex items-start gap-3">
+                                  <span
+                                    className="w-1.5 h-1.5 rounded-full bg-[#E50914] shrink-0 mt-[0.6rem]"
+                                    aria-hidden="true"
+                                  />
                                   <span>{task}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
 
-                          {/* Autonomy & Interactions Grid */}
-                          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t-2 border-brutal-black/10">
-                            <div>
-                              <h4 className="font-extrabold text-brutal-black mb-2 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider">
-                                🔑 Degré d'autonomie
+                          <div className="grid md:grid-cols-2 gap-6 pt-5 border-t border-white/10">
+                            <div className="space-y-1.5">
+                              <h4 className="text-sm font-semibold text-white">
+                                Degré d&apos;autonomie
                               </h4>
-                              <p className="text-xs sm:text-sm bg-brutal-white p-3.5 border-2 border-brutal-black leading-relaxed">
-                                {exp.autonomy}
-                              </p>
+                              <p className="text-sm text-neutral-300 leading-relaxed">{exp.autonomy}</p>
                             </div>
-                            <div>
-                              <h4 className="font-extrabold text-brutal-black mb-2 flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider">
-                                🤝 Interactions & Collectif
+                            <div className="space-y-1.5">
+                              <h4 className="text-sm font-semibold text-white">
+                                Interactions et collectif
                               </h4>
-                              <p className="text-xs sm:text-sm bg-brutal-white p-3.5 border-2 border-brutal-black leading-relaxed">
-                                {exp.interactions}
-                              </p>
+                              <p className="text-sm text-neutral-300 leading-relaxed">{exp.interactions}</p>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                    ))}
+                        </article>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* === TAB 3: HARD SKILLS CONTEXTUALISÉES === */}
-              {activeTab === 'hardskills' && (
-                <div className="space-y-6 sm:space-y-8 animate-fadeIn">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brutal-black border-b-4 border-brutal-accent pb-2 inline-block">
-                      Compétences Techniques & Contextes
-                    </h2>
-                    <p className="text-sm sm:text-base text-neutral-500 mt-2">
-                      Analyse concrète de mes compétences techniques, situées dans leur cadre d'utilisation professionnel ou académique.
-                    </p>
-                  </div>
+                {/* TAB 3: HARD SKILLS */}
+                {activeTab === 'hardskills' && (
+                  <div className="space-y-8">
+                    <div className="pb-6 border-b border-white/10">
+                      <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                        Compétences techniques et contextes
+                      </h2>
+                      <p className="text-[0.95rem] text-neutral-300 max-w-[68ch]">
+                        Analyse concrète des compétences techniques mobilisées en cadre professionnel et académique.
+                      </p>
+                    </div>
 
-                  <div className="grid gap-6">
-                    {bilanData.hardSkills.map((skill, idx) => (
-                      <div key={idx} className="p-5 bg-neutral-50 border-2 border-brutal-black hover:border-brutal-accent transition-colors">
-                        
-                        {/* Skill Header (Responsive Stack on Mobile) */}
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-                          <div className="flex items-center gap-3">
-                            <span className="text-2xl sm:text-3xl">{skill.icon}</span>
-                            <h3 className="text-lg sm:text-xl font-extrabold text-brutal-black">{skill.name}</h3>
+                    <div className="divide-y divide-white/10">
+                      {bilanData.hardSkills.map((skill, idx) => (
+                        <article key={idx} className="py-6 first:pt-0 last:pb-0 space-y-2.5">
+                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                            <h3 className="text-base font-bold text-white">
+                              {skill.name}
+                            </h3>
+                            <span className="text-sm font-semibold text-[#46D369]">
+                              {skill.level}
+                            </span>
                           </div>
-                          <span className="self-start sm:self-auto px-3 py-1 bg-brutal-accent text-brutal-white border-2 border-brutal-black text-xs font-bold shadow-[2px_2px_0_0_#0a0a0a]">
-                            Niveau : {skill.level}
-                          </span>
-                        </div>
-                        
-                        <div className="space-y-2 text-xs sm:text-sm">
-                          <p className="text-neutral-500">
-                            <strong className="text-brutal-black">Contexte :</strong> {skill.context}
+                          <p className="text-sm text-neutral-400">
+                            <span className="font-medium text-neutral-200">Contexte :</span> {skill.context}
                           </p>
-                          <p className="text-neutral-600 leading-relaxed">
-                            <strong className="text-brutal-black">Ce que je sais faire concrètement :</strong> {skill.concrete}
+                          <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
+                            {skill.concrete}
                           </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* === TAB 4: COMPÉTENCES COMPORTEMENTALES (SOFT SKILLS) === */}
-              {activeTab === 'softskills' && (
-                <div className="space-y-8 animate-fadeIn">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brutal-black border-b-4 border-brutal-accent pb-2 inline-block">
-                      Analyse des Compétences Comportementales
-                    </h2>
-                    <p className="text-sm sm:text-base text-neutral-500 mt-2">
-                      Application des référentiels de communication de BUT3 (méthode d'analyse réflexive illustrée par des faits).
-                    </p>
-                  </div>
-
-                  <div className="space-y-12">
-                    {/* 1. Manière d'être */}
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-brutal-white bg-brutal-black px-4 py-2 inline-block mb-6 uppercase tracking-wider border-2 border-brutal-black shadow-[4px_4px_0_0_#dc2626]">
-                        🔹 Manière d'être
-                      </h3>
-                      <div className="grid gap-6">
-                        {bilanData.softSkills.being.map((skill, idx) => (
-                          <SoftSkillCard key={idx} skill={skill} />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* 2. Manière de communiquer */}
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-brutal-white bg-brutal-black px-4 py-2 inline-block mb-6 uppercase tracking-wider border-2 border-brutal-black shadow-[4px_4px_0_0_#dc2626]">
-                        🔹 Manière de communiquer
-                      </h3>
-                      <div className="grid gap-6">
-                        {bilanData.softSkills.communicating.map((skill, idx) => (
-                          <SoftSkillCard key={idx} skill={skill} />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* 3. Manière de travailler avec les autres */}
-                    <div>
-                      <h3 className="text-lg sm:text-xl font-extrabold text-brutal-white bg-brutal-black px-4 py-2 inline-block mb-6 uppercase tracking-wider border-2 border-brutal-black shadow-[4px_4px_0_0_#dc2626]">
-                        🔹 Manière de travailler avec les autres
-                      </h3>
-                      <div className="grid gap-6">
-                        {bilanData.softSkills.workingWithOthers.map((skill, idx) => (
-                          <SoftSkillCard key={idx} skill={skill} />
-                        ))}
-                      </div>
+                        </article>
+                      ))}
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* === TAB 5: ANALYSE RÉFLEXIVE === */}
-              {activeTab === 'reflexion' && (
-                <div className="space-y-6 sm:space-y-8 animate-fadeIn">
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-brutal-black border-b-4 border-brutal-accent pb-2 inline-block">
-                      Analyse Réflexive & Conscience de Soi
-                    </h2>
-                    <p className="text-sm sm:text-base text-neutral-500 mt-2">
-                      Recul sur mon fonctionnement personnel, forces et axes d'amélioration en situation réelle.
-                    </p>
-                  </div>
-
-                  <div className="space-y-6 sm:space-y-8 text-sm sm:text-base leading-relaxed text-neutral-600">
-                    <div className="p-5 sm:p-6 bg-neutral-50 border-4 border-brutal-black">
-                      <h3 className="text-lg sm:text-xl font-extrabold text-brutal-black mb-3 flex items-center gap-2">
-                        🧠 Ce que le milieu professionnel m'a appris sur moi-même
-                      </h3>
-                      <p>{bilanData.reflexion.selfAwareness}</p>
+                {/* TAB 4: SOFT SKILLS */}
+                {activeTab === 'softskills' && (
+                  <div className="space-y-10">
+                    <div className="pb-6 border-b border-white/10">
+                      <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                        Compétences comportementales
+                      </h2>
+                      <p className="text-[0.95rem] text-neutral-300 max-w-[68ch]">
+                        Analyse réflexive illustrée par des situations professionnelles concrètes selon le référentiel de communication BUT3.
+                      </p>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div className="p-5 sm:p-6 bg-green-50 border-2 border-brutal-black">
-                        <h3 className="text-base sm:text-lg font-extrabold text-green-800 mb-4 flex items-center gap-2">
-                          💪 Points forts identifiés en situation réelle
+                    <SoftSkillGroup title="Manière d'être" skills={bilanData.softSkills.being} />
+                    <SoftSkillGroup
+                      title="Manière de communiquer"
+                      skills={bilanData.softSkills.communicating}
+                    />
+                    <SoftSkillGroup
+                      title="Manière de travailler avec les autres"
+                      skills={bilanData.softSkills.workingWithOthers}
+                    />
+                  </div>
+                )}
+
+                {/* TAB 5: ANALYSE RÉFLEXIVE */}
+                {activeTab === 'reflexion' && (
+                  <div className="space-y-8">
+                    <div className="pb-6 border-b border-white/10">
+                      <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                        Analyse réflexive et conscience de soi
+                      </h2>
+                      <p className="text-[0.95rem] text-neutral-300 max-w-[68ch]">
+                        Recul sur mon fonctionnement personnel, mes points forts et mes axes de progression en situation réelle.
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <h3 className="text-base font-semibold text-white">
+                        Ce que le milieu professionnel m&apos;a appris sur moi-même
+                      </h3>
+                      <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
+                        {bilanData.reflexion.selfAwareness}
+                      </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8 pt-6 border-t border-white/10">
+                      <div className="space-y-3">
+                        <h3 className="text-base font-semibold text-[#46D369]">
+                          Points forts identifiés
                         </h3>
-                        <ul className="space-y-3">
+                        <ul className="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
                           {bilanData.reflexion.strengths.map((str, idx) => (
-                            <li key={idx} className="flex items-start gap-2.5 text-neutral-700 text-xs sm:text-sm">
-                              <span className="text-green-600 font-extrabold">✓</span>
+                            <li key={idx} className="flex items-start gap-3">
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-[#46D369] shrink-0 mt-[0.55rem]"
+                                aria-hidden="true"
+                              />
                               <span>{str}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="p-5 sm:p-6 bg-amber-50 border-2 border-brutal-black">
-                        <h3 className="text-base sm:text-lg font-extrabold text-amber-800 mb-4 flex items-center gap-2">
-                          ⚙️ Axes de progrès identifiés
+                      <div className="space-y-3">
+                        <h3 className="text-base font-semibold text-white">
+                          Axes de progrès
                         </h3>
-                        <ul className="space-y-3">
+                        <ul className="space-y-2.5 text-sm text-neutral-300 leading-relaxed">
                           {bilanData.reflexion.improvements.map((imp, idx) => (
-                            <li key={idx} className="flex items-start gap-2.5 text-neutral-700 text-xs sm:text-sm">
-                              <span className="text-amber-600 font-extrabold">→</span>
+                            <li key={idx} className="flex items-start gap-3">
+                              <span
+                                className="w-1.5 h-1.5 rounded-full bg-[#E50914] shrink-0 mt-[0.55rem]"
+                                aria-hidden="true"
+                              />
                               <span>{imp}</span>
                             </li>
                           ))}
@@ -359,48 +337,54 @@ export default function BilanBut3() {
                       </div>
                     </div>
 
-                    <div className="p-5 sm:p-6 bg-neutral-50 border-2 border-brutal-black border-dashed">
-                      <h3 className="text-lg sm:text-xl font-extrabold text-brutal-black mb-3 flex items-center gap-2">
-                        🎓 Besoins d'évolution pour continuer à grandir
+                    <div className="pt-6 border-t border-white/10 space-y-2">
+                      <h3 className="text-base font-semibold text-white">
+                        Besoins d&apos;évolution
                       </h3>
-                      <p>{bilanData.reflexion.evolutionNeeds}</p>
+                      <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">
+                        {bilanData.reflexion.evolutionNeeds}
+                      </p>
                     </div>
                   </div>
-                </div>
-              )}
-
+                )}
+              </div>
             </div>
           </div>
-
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }
 
-function SoftSkillCard({ skill }: { skill: typeof bilanData.softSkills.being[0] }) {
+function SoftSkillGroup({
+  title,
+  skills,
+}: {
+  title: string
+  skills: typeof bilanData.softSkills.being
+}) {
   return (
-    <div className="p-5 sm:p-6 lg:p-8 bg-neutral-50 border-2 border-brutal-black shadow-[4px_4px_0_0_#0a0a0a]">
-      <div className="flex items-center gap-3 border-b border-neutral-300 pb-3 mb-4">
-        <span className="text-2xl sm:text-3xl">{skill.icon}</span>
-        <div>
-          <h4 className="text-lg sm:text-xl font-extrabold text-brutal-black">{skill.title}</h4>
-          <p className="text-[10px] sm:text-xs text-neutral-500 font-medium mt-0.5">{skill.definition}</p>
-        </div>
-      </div>
-      <div className="space-y-4 text-xs sm:text-sm text-neutral-600">
-        <div>
-          <strong className="text-brutal-black block mb-1">🎭 Situation professionnelle concrète (Faits) :</strong>
-          <p className="italic bg-brutal-white p-3 border border-neutral-300 text-neutral-600 leading-relaxed">
-            "{skill.situation}"
-          </p>
-        </div>
-        <div>
-          <strong className="text-brutal-black block mb-1">🧠 Analyse réflexive & Fonctionnement personnel :</strong>
-          <p className="leading-relaxed">
-            {skill.analysis}
-          </p>
-        </div>
+    <div className="space-y-6">
+      <h3 className="text-sm font-bold uppercase tracking-wider text-[#E50914] border-b border-white/10 pb-2">
+        {title}
+      </h3>
+      <div className="divide-y divide-white/10">
+        {skills.map((skill, idx) => (
+          <article key={idx} className="py-6 first:pt-0 last:pb-0 space-y-4">
+            <div>
+              <h4 className="text-base font-bold text-white">{skill.title}</h4>
+              <p className="text-sm text-neutral-400 mt-0.5">{skill.definition}</p>
+            </div>
+            <div className="pl-4 border-l-2 border-[#E50914]/60 space-y-1">
+              <p className="text-sm font-semibold text-white">Situation concrète</p>
+              <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">{skill.situation}</p>
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-white">Analyse réflexive</p>
+              <p className="text-[0.95rem] text-neutral-300 leading-relaxed max-w-[68ch]">{skill.analysis}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   )
